@@ -189,7 +189,7 @@ dl .price{align-items:center;border-bottom:0}
   .dot{width:26px;height:26px}
   .opt{font-size:10.5px}
 }
-@media (min-width:860px), (orientation:landscape) and (max-height:520px){
+@media (min-width:860px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:520px){
   header{padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
   section{justify-content:center;align-items:flex-start;padding:calc(var(--hh,70px) + 10px) clamp(16px,4vw,56px) 24px}
   .panel{margin:0;width:min(420px,44vw);padding:clamp(18px,2.4vw,30px)}
@@ -217,6 +217,22 @@ dl .price{align-items:center;border-bottom:0}
   #s-custom .opt{padding:5px 2px;gap:3px}
   .opt canvas{height:22px}
   .note{margin-top:5px;font-size:11.5px;min-height:0}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){
+  .panel{max-width:600px;padding:26px;font-size:17px;border-radius:22px}
+  h2{font-size:clamp(30px,5.2vw,46px)}
+  .eyebrow{font-size:12px}
+  .parts{font-size:15px;gap:14px 22px}.parts b{font-size:20px}
+  .opt{font-size:13px;padding:11px 4px}.dot{width:38px;height:38px}
+  .shapes .opt canvas{max-width:76px}
+  .group-label{font-size:13px}
+  .primary{padding:16px 22px;font-size:14px}
+  dl dd{font-size:17px}
+  .hero-title p{font-size:19px;max-width:36ch}
+  .hero-foot{font-size:12px}
+  .tag{font-size:19px}
+  #zoom{right:22px}
+  #zoom button{width:46px;height:46px;font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){.hero-foot span{animation:none}}
 </style>
@@ -873,7 +889,7 @@ function layout(){
   W=canvas.clientWidth; H=canvas.clientHeight;
   renderer.setSize(W,H,false);
   camera.aspect=W/H;
-  const side=matchMedia("(min-width:860px), (orientation:landscape) and (max-height:520px)").matches;
+  const side=matchMedia("(min-width:860px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:520px)").matches;
   tops=sections.map(s=>s.offsetTop);
   rects=sections.map((s,i)=>{
     const box=i===0?s.querySelector(".hero-title"):s.querySelector(".panel");
