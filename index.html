@@ -25,17 +25,25 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap
   border-bottom:1px solid var(--line)}
 .brand{font:600 20px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);white-space:nowrap;text-decoration:none;pointer-events:auto;padding:4px 0 10px}
 nav{display:flex;width:100%;justify-content:space-between;pointer-events:auto}
-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
-  padding:9px 2px 10px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .25s,border-color .25s}
+nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 3px 10px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .25s,border-color .25s}
 nav a:hover{color:var(--cream)}
 nav a.on{color:var(--gold-hi);border-bottom-color:var(--gold)}
+nav{align-items:center}
+nav a.cta{flex:none;background:linear-gradient(135deg,#f6dda3,#c4954a);color:#24150b;font-weight:600;letter-spacing:.14em;
+  border:0;border-radius:999px;padding:7px 12px;margin:2px 4px 6px;box-shadow:0 2px 10px rgba(196,149,74,.45);
+  animation:ctaGlow 2.8s ease-in-out infinite}
+nav a.cta:hover{color:#24150b;filter:brightness(1.08)}
+nav a.cta.on{color:#24150b;box-shadow:0 0 0 2px #160d08,0 0 0 3.5px var(--gold-hi),0 2px 14px rgba(240,212,154,.6);animation:none}
+@keyframes ctaGlow{0%,100%{box-shadow:0 2px 10px rgba(196,149,74,.4)}50%{box-shadow:0 2px 18px rgba(240,212,154,.8)}}
 @media (min-width:560px){
   header{flex-wrap:nowrap;align-items:stretch}
   .brand{padding:6px 0 12px;align-self:center}
   nav{width:auto;gap:6px}
   nav a{flex:none;padding:12px 12px 12px;font-size:11.5px;letter-spacing:.16em}
+  nav a.cta{padding:9px 20px;margin:0 8px;font-size:12px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} nav a.cta{animation:none}}
 
 html.loading{overflow:hidden}
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;
@@ -120,6 +128,38 @@ dl .price{align-items:center;border-bottom:0}
 #confirm{margin-top:12px;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;background:rgba(212,173,103,.1);font-size:14px}
 #confirm strong{display:block;font:600 20px var(--serif);color:var(--gold-hi)}
 #confirm[hidden]{display:none}
+.contact-list{list-style:none;margin:6px 0 12px;display:grid;gap:0}
+.contact-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
+.contact-list span{color:var(--muted);flex:none}
+.contact-list b{font-weight:500;color:var(--gold-hi);text-align:right;overflow-wrap:anywhere}
+#contactForm{display:grid;gap:8px}
+#contactForm .two{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#contactForm label{display:grid;gap:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);min-width:0}
+#contactForm input,#contactForm textarea{font:400 16px/1.4 var(--sans);color:var(--cream);width:100%;min-width:0;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:9px 11px;resize:none;text-transform:none;letter-spacing:0}
+#contactForm input:focus,#contactForm textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+#contactForm .invalid{border-color:#e0846a}
+#contactMsg{margin-top:10px;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;background:rgba(212,173,103,.1);font-size:14px}
+#contactMsg[hidden]{display:none}
+@media (max-width:339px){#contactForm .two{grid-template-columns:1fr}}
+#cText{height:78px}
+@media (max-height:820px){
+  #s-contact .panel{padding:12px 14px}
+  #s-contact h2,#s-contact .eyebrow,#s-contact .fine{display:none}
+  .contact-list{margin:0 0 8px}.contact-list li{padding:5px 0;font-size:13px}
+  #contactForm{gap:6px}#contactForm input,#contactForm textarea{padding:7px 10px}
+  #contactForm label[for=cName]{display:none}
+  #contactForm .two{grid-template-columns:1fr}
+  #cText{height:54px}
+  #contactForm .primary{margin-top:6px;padding:10px}
+}
+@media (min-width:860px){
+  #s-contact h2,#s-contact .eyebrow,#s-contact .fine{display:block}
+  #contactForm label[for=cName]{display:grid}
+  #contactForm .two{grid-template-columns:1fr 1fr}
+  #cText{height:78px}
+}
+#zoom{transition:opacity .25s}
 .fine{font-size:11.5px;margin-top:8px;text-align:center}
 
 #overlay{position:fixed;inset:0;z-index:3;pointer-events:none}
@@ -134,7 +174,8 @@ dl .price{align-items:center;border-bottom:0}
 #notice{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;text-align:center;color:var(--muted);width:min(300px,80%);pointer-events:none}
 
 @media (max-width:359px){
-  nav a{font-size:9.5px;letter-spacing:.08em}
+  nav a{font-size:9px;letter-spacing:.04em}
+  nav a.cta{padding:6px 9px;margin:2px 2px 6px}
   .brand{font-size:17px;letter-spacing:.1em}
   .panel{padding:14px}
   .parts{font-size:12px;gap:8px 10px}
@@ -198,7 +239,7 @@ dl .price{align-items:center;border-bottom:0}
 <header>
   <a class="brand" href="#s-hero" aria-label="Buna House, back to the top">Buna House</a>
   <nav aria-label="Sections">
-    <a href="#s-hero">Home</a><a href="#s-anatomy">Anatomy</a><a href="#s-custom">Customize</a><a href="#s-pour">Pour</a><a href="#s-order">Order</a>
+    <a href="#s-hero">Home</a><a href="#s-anatomy">Anatomy</a><a href="#s-custom">Customize</a><a href="#s-pour">Pour</a><a href="#s-contact">Contact</a><a class="cta" href="#s-order">Order</a>
   </nav>
 </header>
 
@@ -262,6 +303,28 @@ dl .price{align-items:center;border-bottom:0}
       <button class="primary" id="orderBtn">Order</button>
       <div id="confirm" role="status" aria-live="polite" hidden></div>
       <p class="fine">Demo shop: no payment is taken.</p>
+    </div>
+  </section>
+
+  <section id="s-contact">
+    <div class="panel">
+      <div class="eyebrow">Contact</div>
+      <h2>Say hello</h2>
+      <ul class="contact-list">
+        <li><span>Email</span><b>hello@bunahouse.example</b></li>
+        <li><span>Phone</span><b>+251 11 000 0000</b></li>
+        <li><span>Studio</span><b>Bole, Addis Ababa</b></li>
+      </ul>
+      <form id="contactForm" novalidate>
+        <div class="two">
+          <label for="cName">Name<input id="cName" name="name" autocomplete="name"></label>
+          <label for="cEmail">Email<input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email"></label>
+        </div>
+        <label for="cText">Message<textarea id="cText" name="message" rows="3"></textarea></label>
+        <button class="primary" type="submit">Send message</button>
+      </form>
+      <div id="contactMsg" role="status" aria-live="polite" hidden></div>
+      <p class="fine">&copy; 2026 Buna House. Demo shop: nothing is sent or sold.</p>
     </div>
   </section>
 </main>
@@ -381,6 +444,16 @@ $("#orderBtn").onclick=()=>{
   $("#confirm").innerHTML=`<strong>Ameseginalehu — thank you!</strong>Order ${no} confirmed: ${SHAPES[choice.shape].name} ${COLORS[choice.color].name.toLowerCase()} jebena, ${PATTERNS[choice.pattern]} pattern, $35.`;
   $("#confirm").hidden=false; $("#orderBtn").hidden=true;
 };
+$("#contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("#cName"), m=$("#cEmail"), t=$("#cText");
+  const okMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim()), okText=t.value.trim().length>0;
+  m.classList.toggle("invalid",!okMail); t.classList.toggle("invalid",!okText);
+  const box=$("#contactMsg"); box.hidden=false;
+  if(!okMail||!okText){ box.textContent=!okMail?"Please enter a valid email address.":"Please write a message."; (!okMail?m:t).focus(); return; }
+  box.innerHTML="<strong style=\"display:block;font:600 20px var(--serif);color:var(--gold-hi)\">Ameseginalehu"+(n.value.trim()?", "+n.value.trim().replace(/[<>&]/g,""):"")+"!</strong>This is a demo page, so your message was not sent.";
+  e.target.reset();
+});
 syncChoice();
 setTimeout(()=>{ if(!window.__ready) window.__fail("The 3D view is slow to load. Check your connection, or continue without it."); },12000);
 </script>
@@ -765,7 +838,8 @@ const BASE_SHOTS=[
   {x:.4, y:1.45,z:0,  hw:2.10,hh:1.62, az:0,   el:.13},
   {x:.4, y:1.45,z:0,  hw:2.05,hh:1.60, az:-.18,el:.17},
   null,
-  {x:.45,y:1.4, z:.1, hw:1.95,hh:1.65, az:.28, el:.28}
+  {x:.45,y:1.4, z:.1, hw:1.95,hh:1.65, az:.28, el:.28},
+  {x:.4, y:1.45,z:.1, hw:1.95,hh:1.65, az:-.3, el:.2}
 ];
 let SHOTS=[];
 function refit(){
@@ -798,8 +872,9 @@ function layout(){
     if(side){ x0=box.offsetLeft+box.offsetWidth+12; x1=W-52; y1=H-20; }
     else if(i===0){ y0=box.offsetTop+box.offsetHeight+4; y1=s.querySelector(".hero-foot").offsetTop-4; }
     else { y1=box.offsetTop-8; }
+    const raw=y1-y0;
     if(y1-y0<150) y1=y0+150;
-    return {x0,x1,y0,y1};
+    return {x0,x1,y0,y1,raw};
   });
 }
 new ResizeObserver(layout).observe(canvas);
@@ -909,7 +984,7 @@ function frame(){
   const raw=clock.getDelta(), dt=Math.min(raw,.05); time+=dt;
   const p=progress(), active=Math.round(p);
   if(active!==section){ section=active; zoom=1; userEl=0; userAz=nearest(0,userAz); }
-  dots.forEach((d,i)=>{d.classList.toggle("on",i===active); if(i===active) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current");});
+  dots.forEach(d=>{const on=d.getAttribute("href")==="#"+sections[active].id; d.classList.toggle("on",on); if(on) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current");});
   const want=shotAt(p), k=reduced?1:1-Math.exp(-dt*(performance.now()<calmUntil?2.1:6));
   if(intro){ want.dist*=1.55; want.el+=.35; }
   if(!cur) cur={...want,target:want.target.clone(),zoom:1,uaz:0,uel:0};
@@ -919,7 +994,7 @@ function frame(){
   cur.zoom+=(zoom-cur.zoom)*kq; cur.uaz+=(userAz-cur.uaz)*kq; cur.uel+=(userEl-cur.uel)*kq;
 
   if(pourT<0){
-    const spinning=active===0||active===2||active===4;
+    const spinning=active===0||active===2||active>=4;
     if(spinning){
       if(!reduced && !pointers.size && performance.now()-lastTouch>1200) yawG.rotation.y+=dt*.32;
     }else{
@@ -941,6 +1016,7 @@ function frame(){
 
   updateLabels(clamp01(1-Math.abs(p-1)*2.8),az);
   zoomBox.style.transform=`translateY(${Math.max(HH+6,cur.top+6)}px)`;
+  { const hide=(rects[active]?.raw??999)<140; zoomBox.style.opacity=hide?0:1; zoomBox.style.pointerEvents=hide?"none":"auto"; }
   backdrop.style.setProperty("--gx",cur.cx+"px");
   backdrop.style.setProperty("--gy",cur.cy+"px");
 
